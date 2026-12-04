@@ -53,6 +53,23 @@ All endpoints are under `/api/v1`. They return JSON and report errors in the sta
 
 Amounts are sent as strings so no precision is lost.
 
+### Errors
+
+Errors use `application/problem+json`. A 400 names each bad parameter and the rule it broke, in `detail` and in an `errors` list. It never repeats the submitted value, so emails can't leak into responses or logs.
+
+```json
+{
+  "title": "Bad Request",
+  "status": 400,
+  "detail": "Invalid request: size must be less than or equal to 50.",
+  "errors": [{ "parameter": "size", "message": "must be less than or equal to 50" }]
+}
+```
+
+### API docs
+
+The OpenAPI spec (`/v3/api-docs`) and Swagger UI (`/swagger-ui.html`) are served only when the `dev` profile is on. A copy of the spec is committed at [order-service-openapi.json](order-service-openapi.json), and a test fails if it drifts from the code.
+
 ## 2. Data (Postgres)
 
 | Table | Key fields |
@@ -98,6 +115,10 @@ Olist is **public, real but anonymised** order data. It contains no PII such as 
 - **Unit tests:** request and response mapping, enum mapping and the email check.
 - **Integration tests:** run against a real Postgres started by Testcontainers. They cover lookup, a wrong email returning `404`, paging and the page-size limit.
 - **Seed check:** the seed loads cleanly, every email ends in `@example.com`, and every order is `INR` with an Indian payment method.
+
+## Known limitations
+
+- **The customer's email is sent in the URL query string** (`?email=`). The service never logs URLs or emails, but proxies, gateways and access logs often record query strings. **To fix in the security week:** move the email to a request header or a POST body, and review what every hop logs.
 
 ## Decisions
 

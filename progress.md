@@ -5,16 +5,19 @@
 - **2026-12-04:** Repo skeleton created (README, CLAUDE.md, progress.md, .gitignore, `docs/`, `evals/`).
 - **2026-12-04:** Order service plan written ([docs/order-service-plan.md](docs/order-service-plan.md)). Returns and policies moved to a future return service. Generic conventions added to CLAUDE.md. Scope narrowed to India-only (INR).
 - **2026-12-04:** Order service step 1: Maven project (Spring Boot 4.2.0, Java 21) in `order-service/`, `docker-compose.yml` with Postgres 17 on port 5433, Flyway V1 schema (customers, orders, order_items). 11 tests pass (Testcontainers).
+- **2026-12-04:** Order service step 2: read-only JPA entities, `GET /api/v1/orders/{orderNumber}?email=` and `GET /api/v1/orders?email=`, ProblemDetail errors, OpenAPI spec in `docs/order-service-openapi.json` (kept in sync by a test). 34 tests pass.
+- **2026-12-04:** Step 2 polish: 400 errors name the bad parameter and rule (never the value); Swagger UI and API docs only in the `dev` profile; known limitation recorded (email in query string). 39 tests pass.
 
 ## Done
 
 - Repo skeleton
 - Order service plan
 - Order service step 1: Maven project, docker-compose, Flyway schema
+- Order service step 2: read-only order APIs
 
 ## Next
 
-- [ ] Order service step 2: JPA entities and read-only APIs (`/api/v1/orders`), with tests
+- [ ] Security week: move the email out of the URL query string (see Known limitations in the order service plan)
 - [ ] Generate the Olist-based seed sample (about 500 orders, India-only, INR)
 - [ ] Later: return service (eligibility checks, policies, the Python policy loader)
 - [ ] Write the first eval scenarios with made-up orders and customers
