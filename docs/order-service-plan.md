@@ -118,7 +118,7 @@ Olist is **public, real but anonymised** order data. It contains no PII such as 
 
 ## Known limitations
 
-- **The customer's email is sent in the URL query string** (`?email=`). The service never logs URLs or emails, but proxies, gateways and access logs often record query strings. **To fix in the security week:** move the email to a request header or a POST body, and review what every hop logs.
+- **The customer's email is sent in the URL query string** (`?email=`). The service never logs URLs or emails, but proxies, gateways and access logs often record query strings. **To fix in week 6 (security fixes, see [roadmap](roadmap.md)):** move the email to a request header or a POST body, and review what every hop logs.
 
 ## Decisions
 

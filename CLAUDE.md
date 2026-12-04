@@ -2,6 +2,8 @@
 
 An AI support agent for an online shop that handles returns and refunds questions.
 
+**Roadmap:** [docs/roadmap.md](docs/roadmap.md) (10 weeks). Check it to see which week we're in and what's in scope; don't build ahead of the current week unless asked.
+
 ## Stack
 
 - **Agent and APIs:** Java 21, Spring Boot, Spring AI, built with Maven.

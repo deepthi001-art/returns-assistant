@@ -1,5 +1,7 @@
 # Progress
 
+The week-by-week plan is in [docs/roadmap.md](docs/roadmap.md).
+
 ## Log
 
 - **2026-12-04:** Repo skeleton created (README, CLAUDE.md, progress.md, .gitignore, `docs/`, `evals/`).
@@ -17,7 +19,7 @@
 
 ## Next
 
-- [ ] Security week: move the email out of the URL query string (see Known limitations in the order service plan)
+- [ ] Week 6 (security): move the email out of the URL query string (see Known limitations in the order service plan)
 - [ ] Generate the Olist-based seed sample (about 500 orders, India-only, INR)
 - [ ] Later: return service (eligibility checks, policies, the Python policy loader)
 - [ ] Write the first eval scenarios with made-up orders and customers
