@@ -17,6 +17,10 @@ An AI support agent for an online shop that handles returns and refunds question
 2. **No secrets.** Never commit API keys, passwords, tokens or connection strings with credentials. Read them from environment variables. Commit only `.env.example` with placeholder values.
 3. **Made-up data only.** All fixtures, seed data, eval cases, examples and docs use invented customers, emails, names and addresses. Order patterns can come from the Olist dataset, which is public, real but anonymised data (credit it, CC BY-NC-SA 4.0). Never use real customer data or PII (names, emails, phone numbers, addresses). Seed emails always end in `@example.com`.
 
+## Working with me
+
+- I'm learning. Before running any command, explain in one line what it does and why. After running it, explain the output in plain words.
+
 ## Conventions
 
 ### Project
