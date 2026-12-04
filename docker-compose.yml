@@ -1,0 +1,20 @@
+# Local environment. Copy .env.example to .env and set a password first.
+services:
+  orders-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${ORDERS_DB_NAME:-orders}
+      POSTGRES_USER: ${ORDERS_DB_USER:-orders}
+      POSTGRES_PASSWORD: ${ORDERS_DB_PASSWORD:?Set ORDERS_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${ORDERS_DB_PORT:-5433}:5432"
+    volumes:
+      - orders-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  orders-db-data:
