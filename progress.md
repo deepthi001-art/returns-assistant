@@ -20,6 +20,7 @@ The week-by-week plan is in [docs/roadmap.md](docs/roadmap.md).
 ## Next
 
 - [ ] Week 6 (security): move the email out of the URL query string (see Known limitations in the order service plan)
+- [ ] CI: GitHub Actions workflow running `./mvnw test` on push and pull request
 - [ ] Generate the Olist-based seed sample (about 500 orders, India-only, INR)
 - [ ] Later: return service (eligibility checks, policies, the Python policy loader)
 - [ ] Write the first eval scenarios with made-up orders and customers
