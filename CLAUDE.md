@@ -19,7 +19,8 @@ An AI support agent for an online shop that handles returns and refunds question
 
 ## Working with me
 
-- I'm learning. Before running any command, explain in one line what it does and why. After running it, explain the output in plain words.
+- I'm learning. Before starting any task with more than one step, first list all the steps you'll take, then do them.
+- Before running any command, explain in one line what it does and why. After running it, explain the output in plain words.
 
 ## Conventions
 

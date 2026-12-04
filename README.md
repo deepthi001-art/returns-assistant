@@ -34,9 +34,10 @@ cp .env.example .env            # then set ORDERS_DB_PASSWORD in .env
 docker compose up -d            # starts Postgres
 
 cd order-service
-set -a; source ../.env; set +a  # load the .env values into this shell
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
+
+The `dev` profile reads `.env` from the repo root by itself, so there's nothing to load into the shell first. In IntelliJ, just set **Active profiles** to `dev` on the `OrderServiceApplication` run configuration.
 
 Then open Swagger UI at http://localhost:8080/swagger-ui.html (dev profile only).
 
