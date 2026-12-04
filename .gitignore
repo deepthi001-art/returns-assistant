@@ -28,3 +28,6 @@ venv/
 # Local data / logs
 pgdata/
 *.log
+
+# Raw downloaded datasets (e.g. Olist from Kaggle). Only small derived samples are committed.
+data/
